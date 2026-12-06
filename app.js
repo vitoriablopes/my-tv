@@ -1054,6 +1054,12 @@
       }
     });
     let resizeT; window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(renderGuide, 150); });
+    // depois de um clique dentro do vídeo (ex.: "Pular anúncio"), devolve o foco para o app,
+    // senão as setas e os números param de trocar de canal
+    window.addEventListener('blur', () => setTimeout(() => {
+      const f = document.activeElement;
+      if (f && f.tagName === 'IFRAME' && !document.querySelector('dialog[open]')) { f.blur(); window.focus(); }
+    }, 400));
     document.addEventListener('fullscreenchange', () => document.body.classList.toggle('full', !!document.fullscreenElement));
     let idleT; const stage = $('#stage');
     stage.addEventListener('mousemove', () => { stage.classList.add('awake'); clearTimeout(idleT); idleT = setTimeout(() => stage.classList.remove('awake'), 2500); });
