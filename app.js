@@ -109,10 +109,19 @@
     return 'A chave da API não foi aceita. Confira se copiou inteira.';
   }
 
-  function creatorKey(c) { return 'criador:' + (c.id || (c.handle || '').toLowerCase() || (c.nome || '').toLowerCase()); }
+  function creatorKey(c) { return 'criador:' + (c.playlist ? 'pl:' + c.playlist : c.id || (c.handle || '').toLowerCase() || (c.nome || '').toLowerCase()); }
   async function resolveCreator(c, { semCache = false } = {}) {
     const key = creatorKey(c);
     if (!semCache) { const hit = store.get(key); if (hit) return hit; }
+    // uma playlist específica (ex.: só os episódios de um podcast) em vez de todos os vídeos do canal
+    if (c.playlist) {
+      const pl = (await yt('playlists', { part: 'snippet', id: c.playlist })).items?.[0];
+      if (!pl) return null;
+      const res = { id: 'PL:' + c.playlist, titulo: c.nome || pl.snippet.title, handle: null, playlist: true,
+        detalhe: `playlist "${pl.snippet.title}" de ${pl.snippet.channelTitle}`,
+        thumb: pl.snippet.thumbnails?.default?.url || '', uploads: c.playlist, viaBusca: false };
+      store.set(key, res); return res;
+    }
     const parts = 'snippet,contentDetails';
     let item = null, viaBusca = false;
     if (c.id) item = (await yt('channels', { part: parts, id: c.id })).items?.[0];
@@ -552,7 +561,7 @@
 
     // adicionar criador
     const add = el('div', { class: 'cr-add' });
-    const input = el('input', { type: 'text', placeholder: '@canal, link do canal ou nome', spellcheck: 'false' });
+    const input = el('input', { type: 'text', placeholder: '@canal, link do canal, link de playlist ou nome', spellcheck: 'false' });
     const result = el('div', { class: 'cr-preview' });
     const form = el('form', { class: 'row-form', onsubmit: async (e) => {
       e.preventDefault(); const q = input.value.trim(); if (!q) return;
@@ -569,13 +578,13 @@
         result.replaceChildren(
           el('div', { class: 'cr-found' },
             res.thumb ? el('img', { src: res.thumb, alt: '' }) : null,
-            el('div', {}, el('strong', {}, res.titulo), el('div', { class: 'muted small' }, res.handle || res.id))),
+            el('div', {}, el('strong', {}, res.titulo), el('div', { class: 'muted small' }, res.detalhe || res.handle || res.id))),
           quando,
           el('div', { class: 'btn-row' },
             el('button', { class: 'btn primary', type: 'button', onclick: () => {
               const agora = quando.querySelector('input:checked').value === 'agora';
-              const entry = { nome: res.titulo, id: res.id };
-              if (res.handle && res.handle.startsWith('@')) entry.handle = res.handle;
+              const entry = res.playlist ? { nome: res.titulo, playlist: res.uploads } : { nome: res.titulo, id: res.id };
+              if (!res.playlist && res.handle && res.handle.startsWith('@')) entry.handle = res.handle;
               if (!agora) entry.desde = S.nextWk;
               store.set(creatorKey(entry), res);
               const canais = editCanais(); canais.find(x => x.numero === cfg.numero).criadores.push(entry);
@@ -645,6 +654,8 @@
 
   function parseCreatorInput(s) {
     s = s.trim(); let m;
+    if ((m = s.match(/[?&]list=((?:PL|OLAK5uy_)[\w-]+)/))) return { playlist: m[1] };
+    if ((m = s.match(/^((?:PL|OLAK5uy_)[\w-]{10,})$/))) return { playlist: m[1] };
     if ((m = s.match(/youtube\.com\/(@[^\s/?#]+)/i))) return { handle: decodeURIComponent(m[1]) };
     if ((m = s.match(/youtube\.com\/channel\/(UC[\w-]{22})/i))) return { id: m[1] };
     if ((m = s.match(/^(UC[\w-]{22})$/))) return { id: m[1] };
@@ -965,7 +976,7 @@
         ul.append(el('li', { class: c.err ? 'bad' : '' },
           el('span', {}, c.cfg.nome || c.cfg.handle),
           el('span', { class: 'muted' }, ' → '),
-          c.res ? el('span', {}, c.res.titulo, c.res.viaBusca ? el('em', { class: 'muted small' }, ' (achado pela busca)') : null, el('span', { class: 'muted small' }, ` · ${c.n} vídeos`)) : el('span', { class: 'error' }, c.err || '…')));
+          c.res ? el('span', {}, c.res.detalhe || c.res.titulo, c.res.viaBusca ? el('em', { class: 'muted small' }, ' (achado pela busca)') : null, el('span', { class: 'muted small' }, ` · ${c.n} vídeos`)) : el('span', { class: 'error' }, c.err || '…')));
       }
       const pend = ch.cfg.criadores.filter(c => !isActive(c));
       for (const c of pend) ul.append(el('li', { class: 'muted' }, `${c.nome || c.handle} entra em ${fmtDia(c.desde)}`));

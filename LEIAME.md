@@ -60,7 +60,7 @@ O app abre em tela cheia, com o ícone da TV.
 
 Em **Canais** você pode:
 
-- colar o `@`, o link ou o nome de um canal do YouTube e escolher se ele entra **na próxima atualização da grade** (segunda-feira) ou **agora**;
+- colar o `@`, o link ou o nome de um canal do YouTube, ou o link de uma **playlist** (por exemplo, só os episódios de um podcast) e escolher se ele entra **na próxima atualização da grade** (segunda-feira) ou **agora**;
 - remover criadores;
 - criar, renomear, mudar a cor e o número dos canais, ou excluir um canal;
 - usar **Restaurar grade padrão** para voltar ao `canais.json` do site.
