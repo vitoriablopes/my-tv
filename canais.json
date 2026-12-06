@@ -52,7 +52,7 @@
       "curto": "Planej. & ND",
       "cor": "#c084fc",
       "criadores": [
-        { "nome": "Novie by the Sea" },
+        { "nome": "Novie by the Sea", "handle": "@novie-bythesea" },
         { "nome": "How to ADHD", "handle": "@HowtoADHD" },
         { "nome": "JashiiCorrin", "handle": "@jashiicorrin", "id": "UCrLK8YVwgnCElvR7ehdHo8w" },
         { "nome": "Rachelle in theory", "handle": "@RachelleinTheory", "id": "UC1OLfEQ-DeCFBSUIyPgVqmw" }
@@ -88,8 +88,8 @@
       "curto": "Podcasts & Essays",
       "cor": "#f472b6",
       "criadores": [
-        { "nome": "Anna Howard" },
-        { "nome": "Curiouser and Curiouser" }
+        { "nome": "Anna Howard", "handle": "@annahowardvlogs", "id": "UC6ftwweb3v-70kgJefyO1lw" },
+        { "nome": "Curiouser and Curiouser with Leonie Dams", "handle": "@Curiouserandcuriouserpod", "id": "UC6qzwCjFTV89DOphc_8fdgw" }
       ]
     }
   ]
