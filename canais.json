@@ -93,7 +93,11 @@
       "criadores": [
         { "nome": "Anna Howard", "handle": "@iamannacorinne" },
         { "nome": "Ordinary Emm", "handle": "@ordinaryemm" },
-        { "nome": "Curiouser and Curiouser with Leonie Dams", "handle": "@Curiouserandcuriouserpod", "id": "UC6qzwCjFTV89DOphc_8fdgw" }
+        { "nome": "Curiouser and Curiouser with Leonie Dams", "handle": "@Curiouserandcuriouserpod", "id": "UC6qzwCjFTV89DOphc_8fdgw" },
+        { "nome": "Mina Le", "handle": "@gremlita" },
+        { "nome": "Madisyn Brown", "handle": "@madisynbrown" },
+        { "nome": "Odysseas", "handle": "@odysseas__", "id": "UCQjBsscIa_mgEnSvWpm_9vw" },
+        { "nome": "oliSUNvia", "handle": "@olisunvia" }
       ]
     }
   ]
