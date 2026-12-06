@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My TV</title>
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="My TV">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" class="brand-icon">My TV</div>
+    <div class="clock" id="clock">--:--</div>
+    <div class="top-actions">
+      <button class="btn ghost" id="btnInstall" title="Instalar como app" hidden>
+        <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Instalar</span>
+      </button>
+      <button class="btn ghost" id="btnFavs" title="Favoritos (L)">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>Favoritos</span><span class="count" id="favCount" hidden>0</span>
+      </button>
+      <button class="btn ghost" id="btnEdit" title="Editar canais (E)">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M17 15v6M14 18h6"/></svg><span>Canais</span>
+      </button>
+      <button class="btn ghost acc-btn" id="btnAccount" title="Entrar" hidden>
+        <svg viewBox="0 0 24 24" class="acc-icon"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="acc-avatar" id="accAvatar"></span><span id="accLabel">Entrar</span>
+      </button>
+      <button class="btn ghost icon" id="btnSettings" title="Configurações" aria-label="Configurações">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main class="main">
+    <section class="stage" id="stage">
+      <div class="screen" id="screen">
+        <div id="yt"></div>
+        <div class="shield" id="shield"></div>
+
+        <div class="zap" id="zap">
+          <div class="zap-num" id="zapNum"></div>
+          <div class="zap-body">
+            <div class="zap-name" id="zapName"></div>
+            <div class="zap-title" id="zapTitle"></div>
+          </div>
+        </div>
+
+        <div class="overlay power" id="power">
+          <button class="btn primary big" id="btnPower">
+            <svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Ligar a TV
+          </button>
+          <p class="muted">ou aperte OK / Enter</p>
+        </div>
+
+        <div class="overlay setup" id="setup" hidden>
+          <h2>Falta só a chave do YouTube</h2>
+          <p class="muted">A My TV usa a API gratuita do YouTube para saber a duração dos vídeos. O passo a passo está no LEIAME.md.</p>
+          <form id="setupForm" class="row-form">
+            <input id="setupKey" type="text" placeholder="Cole a chave aqui (AIza…)" autocomplete="off" spellcheck="false">
+            <button class="btn primary" type="submit">Salvar</button>
+          </form>
+          <p class="error" id="setupErr"></p>
+          <button class="btn ghost" id="setupLogin" hidden>Ou entre com a sua conta</button>
+        </div>
+
+        <div class="overlay msg" id="msg" hidden></div>
+
+        <div class="vod-tag" id="vodTag" hidden><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Sob demanda · favorito</div>
+        <div class="toast" id="toast"></div>
+        <button class="btn live-back" id="btnLive" hidden>
+          <span class="live-dot"></span>Voltar ao vivo
+        </button>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <button class="btn icon" id="btnPrev" title="Canal anterior (↑)" aria-label="Canal anterior"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+          <span class="ch-pill" id="chPill">--</span>
+          <button class="btn icon" id="btnNext" title="Próximo canal (↓)" aria-label="Próximo canal"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="ctrl-group">
+          <button class="btn icon" id="btnPlay" title="Pausar (espaço)" aria-label="Pausar ou continuar">
+            <svg viewBox="0 0 24 24" class="i-pause"><path d="M9 5v14M15 5v14"/></svg>
+            <svg viewBox="0 0 24 24" class="i-play"><path d="M7 5l12 7-12 7z"/></svg>
+          </button>
+          <button class="btn icon" id="btnMute" title="Som (M)" aria-label="Ligar ou desligar o som">
+            <svg viewBox="0 0 24 24" class="i-vol"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            <svg viewBox="0 0 24 24" class="i-mute"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>
+          </button>
+          <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume">
+        </div>
+        <div class="ctrl-group">
+          <button class="btn icon fav-toggle" id="btnFav" title="Favoritar este vídeo (S)" aria-label="Favoritar este vídeo" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>
+          <a class="btn icon" id="btnYT" target="_blank" rel="noopener" title="Abrir este vídeo no YouTube" aria-label="Abrir no YouTube"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <button class="btn icon" id="btnFull" title="Tela cheia (F)" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="now" id="now">
+      <div class="now-head">
+        <span class="now-num" id="nowNum">--</span>
+        <div>
+          <div class="now-ch" id="nowCh">Carregando…</div>
+          <div class="badge-live" id="liveBadge"><span class="live-dot"></span>AO VIVO</div>
+        </div>
+      </div>
+      <h1 class="now-title" id="nowTitle">&nbsp;</h1>
+      <div class="now-creator" id="nowCreator">&nbsp;</div>
+      <div class="progress"><div class="progress-bar" id="nowBar"></div></div>
+      <div class="now-times"><span id="nowStart">--:--</span><span id="nowLeft"></span><span id="nowEnd">--:--</span></div>
+      <h3 class="next-h">A seguir</h3>
+      <ol class="next-list" id="nextList"></ol>
+    </aside>
+  </main>
+
+  <section class="guide">
+    <div class="guide-head">
+      <h2>Guia de programação</h2>
+      <span class="muted hint">↑ ↓ trocam de canal · números vão direto</span>
+    </div>
+    <div class="guide-scroll" id="guideScroll">
+      <div class="guide-inner" id="guide"></div>
+    </div>
+  </section>
+
+  <!-- Configurações -->
+  <dialog id="dlgSettings" class="dlg">
+    <div class="dlg-head">
+      <h2>Configurações</h2>
+      <button class="btn icon ghost" data-close aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <section class="sec">
+        <h3>Chave da API do YouTube</h3>
+        <p class="muted small" id="keySource"></p>
+        <form id="keyForm" class="row-form">
+          <input id="keyInput" type="text" placeholder="AIza…" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Salvar neste aparelho</button>
+        </form>
+      </section>
+
+      <section class="sec">
+        <h3>Instalar como app</h3>
+        <p class="muted small" id="installInfo"></p>
+        <button class="btn" id="btnInstall2" hidden>Instalar a My TV</button>
+      </section>
+
+      <section class="sec">
+        <h3>Backup</h3>
+        <p class="muted small">Um arquivo com a sua grade de canais e os seus favoritos, para guardar ou levar para outro aparelho sem precisar de conta.</p>
+        <div class="btn-row">
+          <button class="btn" id="btnExport">Exportar backup</button>
+          <button class="btn" id="btnImport">Importar backup</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+        <div class="import-box" id="importBox" hidden></div>
+      </section>
+
+      <section class="sec">
+        <h3>Diagnóstico dos canais</h3>
+        <p class="muted small">Qual canal do YouTube foi encontrado para cada criador e quantos vídeos entraram na grade desta semana.</p>
+        <div id="diag"></div>
+      </section>
+
+      <section class="sec">
+        <h3>Manutenção</h3>
+        <div class="btn-row">
+          <button class="btn" id="btnClearCache">Recarregar vídeos da semana</button>
+          <button class="btn danger" id="btnClearAll">Apagar tudo deste aparelho</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Conta -->
+  <dialog id="dlgAccount" class="dlg">
+    <div class="dlg-head">
+      <h2>Sua conta</h2>
+      <button class="btn icon ghost" data-close aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="dlg-body" id="accBody"></div>
+  </dialog>
+
+  <!-- Favoritos -->
+  <dialog id="dlgFavs" class="dlg wide">
+    <div class="dlg-head">
+      <h2>Favoritos</h2>
+      <button class="btn icon ghost" data-close aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <p class="sync-note small" id="favSync"></p>
+      <div class="fav-tools">
+        <input id="favSearch" type="text" placeholder="Buscar por título ou criador" spellcheck="false">
+        <label class="check"><input type="checkbox" id="favHideSeen"> Esconder assistidos</label>
+      </div>
+      <div class="chips" id="favChips"></div>
+      <ul class="fav-list" id="favList"></ul>
+    </div>
+  </dialog>
+
+  <!-- Editor de canais -->
+  <dialog id="dlgEdit" class="dlg wide">
+    <div class="dlg-head">
+      <h2>Canais</h2>
+      <button class="btn icon ghost" data-close aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <div class="draft-bar" id="draftBar" hidden></div>
+      <div id="editList"></div>
+      <button class="btn add-channel" id="btnNewChannel">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo canal
+      </button>
+      <div id="newChannel" hidden></div>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="tela"><rect x="104" y="196" width="236" height="186" rx="34"/></clipPath>
+    <linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2a66a"/><stop offset="1" stop-color="#c98a4f"/>
+    </linearGradient>
+    <radialGradient id="brilho" cx=".3" cy=".25" r=".8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#141826"/>
+  <!-- antenas -->
+  <g stroke="#2a1d14" stroke-width="12" stroke-linecap="round">
+    <line x1="256" y1="160" x2="176" y2="64"/>
+    <line x1="256" y1="160" x2="342" y2="58"/>
+  </g>
+  <circle cx="176" cy="64" r="14" fill="#ff6b6b" stroke="#2a1d14" stroke-width="8"/>
+  <circle cx="342" cy="58" r="14" fill="#7c9cff" stroke="#2a1d14" stroke-width="8"/>
+  <path d="M216 166a40 28 0 0 1 80 0z" fill="#2a1d14"/>
+  <!-- pezinhos -->
+  <g fill="#2a1d14"><rect x="122" y="420" width="34" height="40" rx="10"/><rect x="356" y="420" width="34" height="40" rx="10"/></g>
+  <!-- corpo -->
+  <rect x="68" y="160" width="376" height="270" rx="52" fill="url(#madeira)" stroke="#2a1d14" stroke-width="12"/>
+  <!-- moldura da tela -->
+  <rect x="92" y="184" width="260" height="210" rx="44" fill="#2a1d14"/>
+  <!-- barras de teste -->
+  <g clip-path="url(#tela)">
+    <rect x="104" y="196" width="236" height="186" fill="#111"/>
+    <g transform="translate(104 196)">
+      <rect x="0" width="34" height="126" fill="#e8e8e8"/>
+      <rect x="34" width="34" height="126" fill="#f5e100"/>
+      <rect x="68" width="34" height="126" fill="#00d8e6"/>
+      <rect x="102" width="34" height="126" fill="#24d24a"/>
+      <rect x="136" width="34" height="126" fill="#e63ce6"/>
+      <rect x="170" width="34" height="126" fill="#f0322c"/>
+      <rect x="204" width="32" height="126" fill="#2846f0"/>
+      <rect x="0" y="126" width="34" height="16" fill="#2846f0"/>
+      <rect x="34" y="126" width="34" height="16" fill="#151515"/>
+      <rect x="68" y="126" width="34" height="16" fill="#e63ce6"/>
+      <rect x="102" y="126" width="34" height="16" fill="#151515"/>
+      <rect x="136" y="126" width="34" height="16" fill="#00d8e6"/>
+      <rect x="170" y="126" width="34" height="16" fill="#151515"/>
+      <rect x="204" y="126" width="32" height="16" fill="#e8e8e8"/>
+      <rect x="0" y="142" width="44" height="44" fill="#1b2a5c"/>
+      <rect x="44" y="142" width="44" height="44" fill="#ffffff"/>
+      <rect x="88" y="142" width="44" height="44" fill="#3a1670"/>
+      <rect x="132" y="142" width="104" height="44" fill="#0c0c0c"/>
+    </g>
+    <rect x="104" y="196" width="236" height="186" fill="url(#brilho)"/>
+  </g>
+  <!-- painel lateral -->
+  <circle cx="398" cy="232" r="22" fill="#f4e3c3" stroke="#2a1d14" stroke-width="9"/>
+  <line x1="398" y1="232" x2="398" y2="216" stroke="#2a1d14" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="398" cy="294" r="16" fill="#f4e3c3" stroke="#2a1d14" stroke-width="8"/>
+  <g stroke="#2a1d14" stroke-width="7" stroke-linecap="round">
+    <line x1="378" y1="344" x2="418" y2="344"/>
+    <line x1="378" y1="362" x2="418" y2="362"/>
+    <line x1="378" y1="380" x2="418" y2="380"/>
+  </g>
+</svg>

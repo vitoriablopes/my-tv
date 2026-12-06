@@ -1,0 +1,96 @@
+{
+  "versao": 1,
+  "canais": [
+    {
+      "numero": 1,
+      "nome": "Matemática",
+      "curto": "Matemática",
+      "cor": "#7c9cff",
+      "criadores": [
+        { "nome": "Numberphile", "handle": "@numberphile" },
+        { "nome": "3Blue1Brown", "handle": "@3blue1brown" },
+        { "nome": "Stand-up Maths", "handle": "@standupmaths" },
+        { "nome": "Mathologer", "handle": "@Mathologer" }
+      ]
+    },
+    {
+      "numero": 2,
+      "nome": "Palestras",
+      "curto": "Palestras",
+      "cor": "#ff6b6b",
+      "criadores": [
+        { "nome": "TED", "handle": "@TED" },
+        { "nome": "TED-Ed", "handle": "@TEDEd" },
+        { "nome": "TEDx Talks", "handle": "@TEDx" }
+      ]
+    },
+    {
+      "numero": 3,
+      "nome": "Programação & Jogos",
+      "curto": "Prog. & Jogos",
+      "cor": "#4ade80",
+      "criadores": [
+        { "nome": "Computerphile", "handle": "@Computerphile" },
+        { "nome": "Game Maker's Toolkit", "handle": "@GMTK" },
+        { "nome": "Sebastian Lague", "handle": "@SebastianLague" }
+      ]
+    },
+    {
+      "numero": 4,
+      "nome": "Organização",
+      "curto": "Organização",
+      "cor": "#fbbf24",
+      "criadores": [
+        { "nome": "Ali Abdaal", "handle": "@aliabdaal" },
+        { "nome": "Thomas Frank", "handle": "@Thomasfrank" },
+        { "nome": "Matt D'Avella", "handle": "@mattdavella" }
+      ]
+    },
+    {
+      "numero": 5,
+      "nome": "Planejamento & Neurodivergência",
+      "curto": "Planej. & ND",
+      "cor": "#c084fc",
+      "criadores": [
+        { "nome": "Novie by the Sea" },
+        { "nome": "How to ADHD", "handle": "@HowtoADHD" },
+        { "nome": "JashiiCorrin", "handle": "@jashiicorrin", "id": "UCrLK8YVwgnCElvR7ehdHo8w" },
+        { "nome": "Rachel on Paper" }
+      ]
+    },
+    {
+      "numero": 6,
+      "nome": "Curiosidades",
+      "curto": "Curiosidades",
+      "cor": "#22d3ee",
+      "criadores": [
+        { "nome": "Veritasium", "handle": "@veritasium" },
+        { "nome": "Vsauce", "handle": "@Vsauce" },
+        { "nome": "Tom Scott", "handle": "@TomScottGo" },
+        { "nome": "Kurzgesagt – In a Nutshell", "handle": "@kurzgesagt" }
+      ]
+    },
+    {
+      "numero": 7,
+      "nome": "Ciência: Física & Química",
+      "curto": "Ciência",
+      "cor": "#fb923c",
+      "criadores": [
+        { "nome": "Ciência Todo Dia", "handle": "@CienciaTodoDia" },
+        { "nome": "NileRed", "handle": "@NileRed" },
+        { "nome": "minutephysics", "handle": "@minutephysics" },
+        { "nome": "Manual do Mundo", "handle": "@manualdomundo" }
+      ]
+    },
+    {
+      "numero": 8,
+      "nome": "Podcasts & Video Essays",
+      "curto": "Podcasts & Essays",
+      "cor": "#f472b6",
+      "criadores": [
+        { "nome": "Anna Howard" },
+        { "nome": "Curiouser and Curiouser" }
+      ]
+    }
+  ]
+}
